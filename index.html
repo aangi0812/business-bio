@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Bio - Professional Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="logo">
+      <h1>Business Bio</h1>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="categories.html">Categories</a>
+      <a href="premium.html">🔒 Premium</a>
+      <a href="contact.html">Contact</a>
+      <a href="admin-login.html" class="admin-link">Admin</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Welcome to Our Professional Portfolio</h2>
+    <p>Showcasing excellence through innovation and dedication</p>
+    <div class="hero-buttons">
+      <a href="gallery.html" class="btn btn-primary">View Gallery</a>
+      <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2>What We Offer</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📸</div>
+        <h3>Professional Gallery</h3>
+        <p>Browse through our curated collection of work and achievements</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>About Us</h3>
+        <p>Learn more about our team, mission, and values</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📞</div>
+        <h3>Get In Touch</h3>
+        <p>Reach out to us for inquiries and collaborations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-gallery">
+  <div class="container">
+    <h2>Recent Highlights</h2>
+    <div class="gallery-grid" id="homeGallery">
+      <!-- Images will be dynamically loaded here -->
+      <div class="loading-placeholder">Loading gallery...</div>
+    </div>
+    <div class="gallery-footer">
+      <a href="gallery.html" class="btn btn-outline">View Full Gallery</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" id="imageCount">0</div>
+        <div class="stat-label">Images</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>Business Bio</h3>
+      <p>Professional portfolio showcasing our work and achievements.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Info</h4>
+      <p>Email: info@businessbio.com</p>
+      <p>Phone: +1 (555) 123-4567</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Business Bio. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="image-viewer.js"></script>
+</body>
+</html>

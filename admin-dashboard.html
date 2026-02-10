@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Business Bio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .dashboard-container {
+      min-height: 100vh;
+      background: var(--bg-light);
+    }
+    
+    .dashboard-header {
+      background: var(--primary-color);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: var(--shadow);
+    }
+    
+    .dashboard-header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .dashboard-header h1 {
+      font-size: 1.5rem;
+    }
+    
+    .logout-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 16px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+    
+    .logout-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    
+    .dashboard-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 20px;
+    }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .upload-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+    
+    .upload-section h2 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+    
+    .form-group input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 2px dashed var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-light);
+      cursor: pointer;
+    }
+    
+    .upload-btn {
+      background: var(--secondary-color);
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .upload-btn:hover {
+      background: #e67e22;
+    }
+    
+    .stats-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+    
+    .stats-section h2 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+    
+    .stat-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .stat-item:last-child {
+      border-bottom: none;
+    }
+    
+    .stat-label {
+      color: var(--text-light);
+    }
+    
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary-color);
+    }
+    
+    .gallery-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+    }
+    
+    .gallery-section h2 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+    
+    .admin-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    
+    .admin-gallery-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    
+    .admin-gallery-item img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .delete-btn {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(220, 53, 69, 0.9);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .admin-gallery-item:hover .delete-btn {
+      opacity: 1;
+    }
+    
+    .delete-btn:hover {
+      background: #dc3545;
+    }
+    
+    .category-filter {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .category-filter label {
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+    
+    .category-filter select {
+      padding: 8px 12px;
+      border: 2px solid var(--border-color);
+      border-radius: 5px;
+      background: white;
+      min-width: 150px;
+    }
+    
+    .category-filter select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+    
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+      display: none;
+    }
+    
+    .form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid var(--border-color);
+      border-radius: 8px;
+      background: white;
+      font-size: 1rem;
+    }
+    
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+    
+    @media (max-width: 768px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .admin-gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="dashboard-header">
+      <div class="dashboard-header-content">
+        <h1>🔧 Admin Dashboard</h1>
+        <a href="index.html" class="logout-btn" id="logoutBtn">Logout</a>
+      </div>
+    </header>
+    
+    <div class="dashboard-content">
+      <div class="dashboard-grid">
+        <div class="upload-section">
+          <h2>📤 Upload Image</h2>
+          <div class="success-message" id="successMessage"></div>
+          <div class="error-message" id="errorMessage"></div>
+          
+          <form id="uploadForm">
+            <div class="form-group">
+              <label for="category">Category *</label>
+              <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="kids">Kids</option>
+                <option value="women">Women</option>
+                <option value="men">Men</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="imageFile">Choose Image</label>
+              <input type="file" id="imageFile" name="image" accept="image/*" required>
+            </div>
+            <button type="submit" class="upload-btn">Upload Image</button>
+          </form>
+        </div>
+        
+        <div class="stats-section">
+          <h2>📊 Statistics</h2>
+          <div class="stat-item">
+            <span class="stat-label">Total Images</span>
+            <span class="stat-value" id="totalImages">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Storage Used</span>
+            <span class="stat-value" id="storageUsed">0 MB</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Last Upload</span>
+            <span class="stat-value" id="lastUpload">Never</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="gallery-section">
+        <h2>🖼️ Manage Gallery</h2>
+        
+        <div class="category-filter">
+          <label for="categoryFilter">Filter by Category:</label>
+          <select id="categoryFilter">
+            <option value="">All Categories</option>
+            <option value="kids">Kids</option>
+            <option value="women">Women</option>
+            <option value="men">Men</option>
+          </select>
+        </div>
+        
+        <div class="admin-gallery-grid" id="adminGallery">
+          <div class="loading-placeholder">Loading gallery...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>

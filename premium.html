@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Collection - Business Bio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    .premium-container {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    
+    .premium-lock {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    
+    .lock-card {
+      background: white;
+      padding: 3rem;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+    
+    .lock-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+    
+    .lock-title {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+    
+    .lock-description {
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+    
+    .password-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .password-input {
+      padding: 12px;
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+    
+    .password-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+    }
+    
+    .unlock-btn {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .unlock-btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    .unlock-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin-top: 1rem;
+      display: none;
+    }
+    
+    .premium-content {
+      display: none;
+      padding: 60px 0;
+    }
+    
+    .premium-header {
+      text-align: center;
+      color: white;
+      margin-bottom: 3rem;
+    }
+    
+    .premium-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    .premium-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+    
+    .premium-gallery {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .premium-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .premium-item {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .premium-item:hover {
+      transform: translateY(-10px);
+    }
+    
+    .premium-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+    
+    .premium-info {
+      padding: 1.5rem;
+    }
+    
+    .premium-info h3 {
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+    
+    .premium-info p {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+    
+    .access-info {
+      background: rgba(255,255,255,0.1);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .logout-btn {
+      background: rgba(255,255,255,0.2);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+    
+    .logout-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+  </style>
+</head>
+<body>
+
+<div class="premium-container">
+  <!-- Lock Screen -->
+  <div class="premium-lock" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h2 class="lock-title">Premium Collection</h2>
+      <p class="lock-description">
+        This is an exclusive collection with premium content. 
+        Enter the password to unlock access.
+      </p>
+      
+      <form class="password-form" id="passwordForm">
+        <input 
+          type="password" 
+          id="passwordInput" 
+          class="password-input" 
+          placeholder="Enter password"
+          required
+        >
+        <button type="submit" class="unlock-btn" id="unlockBtn">
+          Unlock Collection
+        </button>
+      </form>
+      
+      <div class="error-message" id="errorMessage">
+        Invalid password. Please try again.
+      </div>
+      
+      <p style="margin-top: 2rem; font-size: 0.9rem; color: var(--text-light);">
+        Hint: Check with the administrator for access
+      </p>
+    </div>
+  </div>
+
+  <!-- Premium Content (Hidden by default) -->
+  <div class="premium-content" id="premiumContent">
+    <header style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+      <div class="header-content">
+        <div class="logo">
+          <h1 style="color: white;">Business Bio</h1>
+        </div>
+        <nav>
+          <a href="index.html" style="color: white;">Home</a>
+          <a href="categories.html" style="color: white;">Categories</a>
+          <a href="premium.html" style="color: white; font-weight: bold;">Premium</a>
+          <a href="admin-login.html" style="color: white;">Admin</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="premium-header">
+      <h1>🌟 Premium Collection</h1>
+      <p>Exclusive fashion items from our premium collection</p>
+      <div class="access-info">
+        <p>Access granted! Token expires in <span id="timeRemaining">1:00:00</span></p>
+        <a href="#" class="logout-btn" id="logoutBtn">Lock Collection</a>
+      </div>
+    </div>
+
+    <div class="premium-gallery">
+      <div class="premium-grid" id="premiumGrid">
+        <div class="loading-placeholder" style="color: white; text-align: center; padding: 2rem;">
+          Loading premium collection...
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+class PremiumManager {
+  constructor() {
+    this.token = localStorage.getItem('premiumToken');
+    this.tokenExpiry = localStorage.getItem('premiumTokenExpiry');
+    this.init();
+  }
+
+  init() {
+    const passwordForm = document.getElementById('passwordForm');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (passwordForm) {
+      passwordForm.addEventListener('submit', this.handleUnlock.bind(this));
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', this.handleLogout.bind(this));
+    }
+
+    // Check if user has valid token
+    if (this.token && this.tokenExpiry && Date.now() < parseInt(this.tokenExpiry)) {
+      this.showPremiumContent();
+      this.startCountdown();
+    } else {
+      this.clearToken();
+    }
+  }
+
+  async handleUnlock(e) {
+    e.preventDefault();
+    
+    const password = document.getElementById('passwordInput').value;
+    const unlockBtn = document.getElementById('unlockBtn');
+    const errorMessage = document.getElementById('errorMessage');
+    
+    if (!password) {
+      this.showError('Please enter a password');
+      return;
+    }
+
+    // Disable button and show loading
+    unlockBtn.disabled = true;
+    unlockBtn.textContent = 'Unlocking...';
+
+    try {
+      const response = await fetch('/api/hidden-auth', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ password })
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        // Store token and expiry
+        localStorage.setItem('premiumToken', result.token);
+        localStorage.setItem('premiumTokenExpiry', Date.now() + 3600000); // 1 hour
+        
+        this.showPremiumContent();
+        this.startCountdown();
+        this.loadPremiumImages();
+      } else {
+        this.showError(result.message || 'Invalid password');
+      }
+    } catch (error) {
+      console.error('Unlock error:', error);
+      this.showError('Error unlocking collection');
+    } finally {
+      // Re-enable button
+      unlockBtn.disabled = false;
+      unlockBtn.textContent = 'Unlock Collection';
+    }
+  }
+
+  async loadPremiumImages() {
+    try {
+      const token = localStorage.getItem('premiumToken');
+      const response = await fetch('/api/premium-images', {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+
+      if (response.ok) {
+        const images = await response.json();
+        this.displayPremiumImages(images);
+      } else {
+        this.handleLogout();
+      }
+    } catch (error) {
+      console.error('Error loading premium images:', error);
+      this.showError('Error loading premium collection');
+    }
+  }
+
+  displayPremiumImages(images) {
+    const grid = document.getElementById('premiumGrid');
+    
+    if (images.length === 0) {
+      grid.innerHTML = `
+        <div style="color: white; text-align: center; padding: 3rem; grid-column: 1/-1;">
+          <h3>No premium items available yet</h3>
+          <p>Check back soon for exclusive content!</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = images.map(image => `
+      <div class="premium-item">
+        <img src="${image.path}" alt="${image.title}" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMzAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI2VlZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBkb21pbmFudC1iYXNlbGluZT0ibWlkZGxlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjOTk5Ij5QcmVtaXVtIEltYWdlPC90ZXh0Pjwvc3ZnPg=='">
+        <div class="premium-info">
+          <h3>${image.title}</h3>
+          <p>${image.description}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  showPremiumContent() {
+    document.getElementById('lockScreen').style.display = 'none';
+    document.getElementById('premiumContent').style.display = 'block';
+    document.body.className = 'premium-unlocked';
+  }
+
+  handleLogout() {
+    this.clearToken();
+    location.reload();
+  }
+
+  clearToken() {
+    localStorage.removeItem('premiumToken');
+    localStorage.removeItem('premiumTokenExpiry');
+  }
+
+  showError(message) {
+    const errorElement = document.getElementById('errorMessage');
+    errorElement.textContent = message;
+    errorElement.style.display = 'block';
+    
+    setTimeout(() => {
+      errorElement.style.display = 'none';
+    }, 3000);
+  }
+
+  startCountdown() {
+    const updateCountdown = () => {
+      const expiry = parseInt(localStorage.getItem('premiumTokenExpiry'));
+      const now = Date.now();
+      const remaining = expiry - now;
+
+      if (remaining <= 0) {
+        this.handleLogout();
+        return;
+      }
+
+      const hours = Math.floor(remaining / 3600000);
+      const minutes = Math.floor((remaining % 3600000) / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+
+      const timeElement = document.getElementById('timeRemaining');
+      if (timeElement) {
+        timeElement.textContent = `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      }
+
+      setTimeout(updateCountdown, 1000);
+    };
+
+    updateCountdown();
+  }
+}
+
+// Initialize premium manager when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+  new PremiumManager();
+});
+</script>
+
+</body>
+</html>
